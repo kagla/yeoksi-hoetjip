@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>등대횟집</title>
+<meta name="description" content="방파제 앞 바다가 보이는 횟집, 등대횟집입니다.">
+<meta name="theme-color" content="#4aa9e4">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// 3D를 그릴 수 있고 데이터 절약을 켜지 않은 기기에서만 3D를 쓴다. 나머지는 사진을 보여준다.
+try { if (document.createElement('canvas').getContext('webgl2') && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('d3'); } catch (e) {}
+</script>
+</head>
+<body>
+<!-- 소식 가운데 상태가 "맨 위"인 글의 제목이 여기 나옵니다. -->
+<a class="notice" id="notice" href="#news" hidden></a>
+<div class="top" id="top">
+<!-- 첫 화면: 생선 이름과 값은 아래 차림표(엑셀 파일)를 따라갑니다. data-sign 은 3D 간판에 적히는 이름입니다. -->
+<div class="pier"><img src="pier.jpg" alt="맑은 낮 방파제 앞 횟집. 왼쪽에 수조가 늘어서 있고 가운데 상에 회 접시가 놓여 있다"><canvas id="cv" data-sign="등대횟집" role="img" aria-label="바닷가 횟집의 3D 장면. 생선을 고르면 수조에서 건져 회를 떠 접시에 담습니다. 끌어서 돌려볼 수 있습니다"></canvas></div>
+<header><div class="w"><a class="logo" href="#top">등대횟집</a><nav aria-label="주요 메뉴"><a href="#menu">차림표</a><a href="#season">제철</a><a href="#seat">자리</a><a href="#news">소식</a><a href="#ask">예약</a></nav></div></header>
+<main class="stage"><div class="card">
+  <h1>바다 보이는<br>창가로 앉으세요</h1>
+  <div id="pick">
+    <div role="group" aria-labelledby="l1"><h2 id="l1">생선</h2><div id="fish"></div></div>
+    <div role="group" aria-labelledby="l2"><h2 id="l2">인원</h2><div id="people"><button type="button" data-people="2">두 명</button><button type="button" data-people="3">세 명</button><button type="button" data-people="4">네 명</button></div></div>
+    <div role="group" aria-labelledby="l3"><h2 id="l3">탕</h2><div id="soup"><button type="button" data-soup="red">매운탕</button><button type="button" data-soup="clear">맑은탕</button><button type="button" data-soup="none">안 먹어요</button></div></div>
+    <div class="sum"><p id="what"></p><p id="sum" aria-live="polite"></p><p id="state">접시에 담았습니다</p><button class="b" id="book" type="button">이대로 예약</button></div>
+  </div>
+</div></main></div>
+
+<section class="info"><dl class="w"><div><dt>여는 시간</dt><dd>오전 11시 반~밤 10시</dd></div><div><dt>쉬는 날</dt><dd>둘째, 넷째 화요일</dd></div><div><dt>전화</dt><dd>000-000-0000</dd></div><div><dt>주소</dt><dd>예시시 방파제길 12</dd></div></dl></section>
+
+<!-- 차림표: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. 없을 때만 여기 적힌 것이 나옵니다. -->
+<section class="w" id="menu"><h2>차림표</h2><p class="lead">회 값은 한 명 몫입니다. 두 명 상부터 차립니다.</p><div class="plates" id="plates">
+  <article data-n="1" data-price="28000"><img src="hoe-1.jpg" alt="광어" width="800" height="600" loading="lazy"><div><h3>광어</h3><b>28,000</b><p>담백하고 쫄깃합니다. 지느러미살을 함께 냅니다</p></div></article>
+  <article data-n="2" data-price="35000"><img src="hoe-2.jpg" alt="참돔" width="800" height="600" loading="lazy"><div><h3>참돔</h3><b>35,000</b><p>껍질을 살짝 데쳐 고소합니다</p></div></article>
+  <article data-n="3" data-price="33000"><img src="hoe-3.jpg" alt="방어" width="800" height="600" loading="lazy"><div><h3>방어</h3><b>33,000</b><p>기름이 올라 두툼하게 썹니다. 겨울에만 냅니다</p></div></article>
+  <article data-n="4" data-price="26000"><img src="hoe-4.jpg" alt="연어" width="800" height="600" loading="lazy"><div><h3>연어</h3><b>26,000</b><p>부드럽고 기름집니다. 아이들이 잘 먹습니다</p></div></article>
+</div><div class="side" id="side"><div><h3>탕</h3><ul><li><b>매운탕</b><small>회를 뜨고 남은 뼈로 끓입니다</small><span>8,000</span></li><li><b>맑은탕</b><small>무와 미나리를 넣어 맑게</small><span>8,000</span></li></ul></div><div><h3>곁들임</h3><ul><li><b>멍게</b><small>한 접시</small><span>15,000</span></li><li><b>산오징어</b><small>그날 들어온 것</small><span>시세</span></li><li><b>초밥용 밥</b><small>회를 얹어 드세요</small><span>3,000</span></li></ul></div><div><h3>마실 것</h3><ul><li><b>소주</b><small></small><span>5,000</span></li><li><b>맥주</b><small>500ml</small><span>5,000</span></li><li><b>사이다</b><small></small><span>2,000</span></li></ul></div></div></section>
+
+<!-- 제철: 색칠한 칸이 맛있는 달입니다. 가게가 권하는 달에 맞게 class="on" 을 옮기세요. -->
+<section class="season" id="season"><div class="w"><h2>언제 오면 맛있을까요?</h2><div class="scroll"><table class="year"><caption class="hide">생선별로 권하는 달</caption><thead><tr><td></td><th scope="col">1월</th><th scope="col">2월</th><th scope="col">3월</th><th scope="col">4월</th><th scope="col">5월</th><th scope="col">6월</th><th scope="col">7월</th><th scope="col">8월</th><th scope="col">9월</th><th scope="col">10월</th><th scope="col">11월</th><th scope="col">12월</th></tr></thead><tbody><tr><th scope="row">광어</th><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td></tr><tr><th scope="row">참돔</th><td></td><td></td><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">방어</th><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td></tr><tr><th scope="row">연어</th><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td><td class="on"><i>권함</i></td></tr></tbody></table></div><p class="lead" id="now">바다 날씨에 따라 들어오는 생선이 달라집니다. 꼭 드시고 싶은 생선이 있으면 전날 전화해 주세요.</p></div></section>
+
+<!-- 자리: 누르면 아래 양식에 적힙니다. data-kind 는 양식의 문의 종류와 같아야 합니다. -->
+<section class="w" id="seat"><h2>어디에 앉으실래요?</h2><div class="seats">
+  <button type="button" data-kind="창가 자리" aria-pressed="false"><b>창가 자리</b><span>등대가 바로 보입니다. 네 명까지, 여섯 상 있습니다.</span></button>
+  <button type="button" data-kind="회 뜨는 자리 앞" aria-pressed="false"><b>회 뜨는 자리 앞</b><span>한두 분이 앉기 좋습니다. 한 점씩 바로 내어 드립니다.</span></button>
+  <button type="button" data-kind="방" aria-pressed="false"><b>방</b><span>여덟 명부터 스무 명까지. 아기 의자와 낮은 상이 있습니다.</span></button>
+  <button type="button" data-kind="포장" aria-pressed="false"><b>포장</b><span>얼음을 깔아 드립니다. 여름에는 한 시간 안에 드세요.</span></button>
+</div></section>
+
+<section class="ask2"><div class="w"><h2>자주 물으시는 것</h2><dl>
+  <div><dt>수조에서 직접 골라도 되나요?</dt><dd>네. 무게를 달고 값을 말씀드린 뒤에 뜹니다. 큰 생선은 차림표와 값이 다를 수 있습니다.</dd></div>
+  <div><dt>회를 못 먹는 사람도 있어요</dt><dd>생선구이와 전복죽을 따로 준비합니다. 예약할 때 인원을 알려주세요.</dd></div>
+  <div><dt>해 지는 시간에 앉고 싶어요</dt><dd>창가 자리는 해 지기 한 시간 전부터 두 시간 동안 앉으실 수 있습니다.</dd></div>
+  <div><dt>차는 어디에 두나요?</dt><dd>가게 앞에 여덟 대, 그 뒤로는 방파제 공영 주차장을 쓰시면 됩니다. 걸어서 3분입니다.</dd></div>
+</dl></div></section>
+
+<!-- 원산지와 알레르기: 실제로 쓰는 재료에 맞게 고치세요. 수조에 있는 생선도 원산지를 표시해야 합니다. -->
+<section class="know"><div class="w"><h2>재료</h2><div class="scroll"><table><caption>원산지 (예시)</caption><tbody><tr><th scope="row">광어, 참돔</th><td>국내산 (양식)</td></tr><tr><th scope="row">방어</th><td>국내산 (자연산)</td></tr><tr><th scope="row">연어</th><td>노르웨이산 (양식)</td></tr><tr><th scope="row">멍게, 오징어</th><td>국내산</td></tr><tr><th scope="row">쌀, 배추김치</th><td>국내산</td></tr></tbody></table><table><caption>알레르기를 일으킬 수 있는 재료</caption><tbody><tr><th scope="row">산오징어</th><td>오징어</td></tr><tr><th scope="row">탕</th><td>새우, 조개류, 대두</td></tr><tr><th scope="row">간장과 초장</th><td>대두, 밀</td></tr></tbody></table><p class="lead">간 질환이나 당뇨가 있거나 면역이 약하신 분은 날것 대신 익힌 음식을 드세요. 말씀해 주시면 구이나 탕으로 바꿔 드립니다.</p></div></div></section>
+
+<!-- 소식: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. details 한 덩어리가 글 하나입니다. -->
+<section class="news" id="news"><div class="w two"><h2>소식</h2><div>
+  <details><summary>방어가 들어오기 시작했습니다<span>12월 16일</span></summary><p>2월 말까지 냅니다. 큰 방어는 뱃살과 등살을 나누어 담아 드립니다.</p></details>
+  <details><summary>바람이 센 날은 바깥 자리를 닫습니다<span>12월 3일</span></summary><p>풍랑주의보가 내리면 데크 자리를 닫고 안쪽 자리로 옮겨 드립니다. 예약하신 분께는 미리 전화드립니다.</p></details>
+</div></div></section>
+
+<!-- 문의: 보내는 일은 contact.php 가 합니다. -->
+<section class="ask" id="ask"><div class="w">
+  <div><h2>자리 예약</h2><p class="lead">보내 주시면 전화드려 시간과 자리를 정합니다. 오늘 오실 거라면 전화가 빠릅니다.</p><p class="lead">생선 값은 그날 들어온 크기에 따라 조금 달라질 수 있습니다.</p></div>
+  <div>
+    <form id="form" method="post" action="contact.php">
+      <label class="wide">이름<input name="name" maxlength="40" autocomplete="name" required></label>
+      <label>전화번호<input type="tel" name="phone" maxlength="20" autocomplete="tel" inputmode="tel" required></label>
+      <label>메일 주소 (메일로 답을 받을 때만)<input type="email" name="email" maxlength="100" autocomplete="email" inputmode="email"></label>
+      <label class="wide">자리<select name="kind" id="kind"><option>창가 자리</option><option>회 뜨는 자리 앞</option><option>방</option><option>포장</option><option>그 밖의 문의</option></select></label>
+      <label class="wide">내용<textarea name="message" maxlength="3000" placeholder="오실 날짜와 시간, 인원을 적어 주세요" required></textarea></label>
+      <div class="trap" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="token">
+      <!-- 받는 항목, 이유, 보관 기간은 동의를 받을 때 꼭 알려야 하는 내용입니다. 기간은 실제에 맞게 고치세요. -->
+      <label class="agree wide"><input type="checkbox" name="agree" value="1" required><span>답변을 위해 이름, 전화번호, 메일 주소(적은 경우), 문의 내용을 받고 답변 뒤 3개월 안에 지우는 데 동의합니다.</span></label>
+      <p class="say bad wide" id="say" role="alert" hidden></p>
+      <button class="b wide" type="submit">예약 문의 보내기</button>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden><h3>문의가 접수됐습니다.<br>문의 번호는 <span id="number"></span>번입니다.</h3><p>적어주신 전화번호나 메일로 답을 드립니다. 답이 없으면 이 번호를 전화로 알려주세요.</p><button class="b" id="again" type="button">다른 문의 쓰기</button></div>
+  </div>
+</div></section>
+<footer><div class="w">등대횟집. 홈페이지 예시를 위한 가상의 횟집입니다. 가격과 원산지도 예시입니다.<p class="by">사진: ebifry, *intacto, Dennis Wong, T.Tseng (위키미디어 공용, <a href="https://creativecommons.org/licenses/by/2.0/deed.ko" rel="license">CC BY 2.0</a>). 자르고 색을 고쳤습니다.</p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
